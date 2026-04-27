@@ -16,6 +16,7 @@ D:\xm\新建文件夹\keyanguanlixitong\backend\src\main\java\com\lab\mapper\Pro
 D:\xm\新建文件夹\keyanguanlixitong\backend\src\main\java\com\lab\config\SecurityConfig.java
 D:\xm\新建文件夹\keyanguanlixitong\backend\src\main\java\com\lab\entity\EquipmentBooking.java
 D:\xm\新建文件夹\keyanguanlixitong\backend\src\main\java\com\lab\entity\Project.java
+D:\xm\新建文件夹\keyanguanlixitong\backend\src\main\java\com\lab\controller\TempController.java
 D:\xm\新建文件夹\keyanguanlixitong\backend\src\main\java\com\lab\filter\JwtAuthenticationFilter.java
 D:\xm\新建文件夹\keyanguanlixitong\backend\src\main\java\com\lab\mapper\EquipmentBookingMapper.java
 D:\xm\新建文件夹\keyanguanlixitong\backend\src\main\java\com\lab\controller\ProjectController.java
