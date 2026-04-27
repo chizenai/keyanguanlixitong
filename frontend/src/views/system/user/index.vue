@@ -312,12 +312,66 @@ export default {
 
 <style lang="scss" scoped>
 .user-container {
+  padding: 20px;
+  
+  .el-card {
+    border-radius: 8px;
+    box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.05);
+    
+    .el-card__header {
+      border-bottom: 1px solid #ebeef5;
+      padding: 15px 20px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+  }
+  
+  .search-form {
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #f5f7fa;
+    border-radius: 4px;
+  }
+  
+  .el-table {
+    margin-bottom: 20px;
+    border-radius: 4px;
+    overflow: hidden;
+    
+    .el-table__header-wrapper {
+      th {
+        background-color: #f5f7fa !important;
+        font-weight: 600;
+      }
+    }
+    
+    .el-table__body-wrapper {
+      tr {
+        &:hover {
+          background-color: #f5f7fa !important;
+        }
+      }
+    }
+  }
+  
+  .pagination-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+  }
+  
   .el-button--text-danger {
     color: #f56c6c !important;
     
     &:hover {
       color: #f78989 !important;
     }
+  }
+  
+  .dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
   }
 }
 </style>
