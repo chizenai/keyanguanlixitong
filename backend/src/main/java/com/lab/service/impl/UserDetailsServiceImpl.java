@@ -21,30 +21,57 @@ public class UserDetailsServiceImpl implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        System.out.println("Loading user by username: " + username);
+        
         User user = userMapper.selectOne(
                 new LambdaQueryWrapper<User>().eq(User::getUsername, username)
         );
         
         if (user == null) {
+            System.out.println("User not found: " + username);
             throw new UsernameNotFoundException("用户不存在: " + username);
         }
+        
+        System.out.println("User found: " + username + ", password hash: " + user.getPassword());
         
         if (user.getStatus() == 0) {
             throw new RuntimeException("用户已被禁用");
         }
         
-        List<String> roles = userMapper.selectRoleCodesByUserId(user.getId());
-        List<String> permissions = userMapper.selectPermissionCodesByUserId(user.getId());
+        List<String> roles = null;
+        List<String> permissions = null;
+        
+        try {
+            roles = userMapper.selectRoleCodesByUserId(user.getId());
+            System.out.println("Roles for user " + username + ": " + roles);
+        } catch (Exception e) {
+            System.out.println("Error getting roles: " + e.getMessage());
+            roles = new ArrayList<>();
+        }
+        
+        try {
+            permissions = userMapper.selectPermissionCodesByUserId(user.getId());
+            System.out.println("Permissions for user " + username + ": " + permissions);
+        } catch (Exception e) {
+            System.out.println("Error getting permissions: " + e.getMessage());
+            permissions = new ArrayList<>();
+        }
         
         List<SimpleGrantedAuthority> authorities = new ArrayList<>();
         
-        for (String role : roles) {
-            authorities.add(new SimpleGrantedAuthority("ROLE_" + role));
+        if (roles != null) {
+            for (String role : roles) {
+                authorities.add(new SimpleGrantedAuthority("ROLE_" + role));
+            }
         }
         
-        for (String permission : permissions) {
-            authorities.add(new SimpleGrantedAuthority(permission));
+        if (permissions != null) {
+            for (String permission : permissions) {
+                authorities.add(new SimpleGrantedAuthority(permission));
+            }
         }
+        
+        System.out.println("Authorities for user " + username + ": " + authorities);
         
         return new org.springframework.security.core.userdetails.User(
                 user.getUsername(),
