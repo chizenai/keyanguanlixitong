@@ -187,7 +187,7 @@ router.beforeEach((to, from, next) => {
     }
   } else {
     if (token) {
-      if (!store.state.user.userInfo) {
+      if (!store.state.userInfo) {
         store.dispatch('getUserInfo').then(() => {
           next()
         }).catch(() => {
