@@ -8,6 +8,7 @@ D:\xm\新建文件夹\keyanguanlixitong\backend\src\main\java\com\lab\service\im
 D:\xm\新建文件夹\keyanguanlixitong\backend\src\main\java\com\lab\controller\AuthController.java
 D:\xm\新建文件夹\keyanguanlixitong\backend\src\main\java\com\lab\mapper\RoleMapper.java
 D:\xm\新建文件夹\keyanguanlixitong\backend\src\main\java\com\lab\entity\Permission.java
+D:\xm\新建文件夹\keyanguanlixitong\backend\src\main\java\com\lab\common\GlobalExceptionHandler.java
 D:\xm\新建文件夹\keyanguanlixitong\backend\src\main\java\com\lab\controller\MaterialController.java
 D:\xm\新建文件夹\keyanguanlixitong\backend\src\main\java\com\lab\entity\EquipmentFault.java
 D:\xm\新建文件夹\keyanguanlixitong\backend\src\main\java\com\lab\util\JwtUtil.java

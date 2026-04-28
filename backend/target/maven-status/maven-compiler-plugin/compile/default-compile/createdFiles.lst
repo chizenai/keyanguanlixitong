@@ -20,6 +20,7 @@ com\lab\controller\MaterialController.class
 com\lab\mapper\ProjectMapper.class
 com\lab\config\MybatisPlusConfig.class
 com\lab\entity\User.class
+com\lab\common\GlobalExceptionHandler.class
 com\lab\entity\Equipment.class
 com\lab\mapper\EquipmentBookingMapper.class
 com\lab\mapper\MaterialLogMapper.class
