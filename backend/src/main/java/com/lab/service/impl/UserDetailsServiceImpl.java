@@ -1,6 +1,6 @@
 package com.lab.service.impl;
 
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.lab.entity.User;
 import com.lab.mapper.UserMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,7 +24,7 @@ public class UserDetailsServiceImpl implements UserDetailsService {
         System.out.println("Loading user by username: " + username);
         
         User user = userMapper.selectOne(
-                new LambdaQueryWrapper<User>().eq(User::getUsername, username)
+                new QueryWrapper<User>().eq("username", username)
         );
         
         if (user == null) {

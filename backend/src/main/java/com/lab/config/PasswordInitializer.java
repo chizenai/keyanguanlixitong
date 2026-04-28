@@ -1,6 +1,6 @@
 package com.lab.config;
 
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.lab.entity.User;
 import com.lab.mapper.UserMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,7 +33,7 @@ public class PasswordInitializer implements CommandLineRunner {
         
         for (String username : usernames) {
             User user = userMapper.selectOne(
-                    new LambdaQueryWrapper<User>().eq(User::getUsername, username)
+                    new QueryWrapper<User>().eq("username", username)
             );
             
             if (user != null) {

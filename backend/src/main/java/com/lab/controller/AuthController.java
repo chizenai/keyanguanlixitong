@@ -1,6 +1,6 @@
 package com.lab.controller;
 
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.lab.common.Result;
 import com.lab.entity.User;
 import com.lab.mapper.UserMapper;
@@ -42,7 +42,7 @@ public class AuthController {
             System.out.println("Login attempt for user: " + username);
             
             User user = userMapper.selectOne(
-                    new LambdaQueryWrapper<User>().eq(User::getUsername, username)
+                    new QueryWrapper<User>().eq("username", username)
             );
             
             if (user == null) {
@@ -80,7 +80,7 @@ public class AuthController {
     @PostMapping("/register")
     public Result<String> register(@RequestBody User user) {
         User existingUser = userMapper.selectOne(
-                new LambdaQueryWrapper<User>().eq(User::getUsername, user.getUsername())
+                new QueryWrapper<User>().eq("username", user.getUsername())
         );
 
         if (existingUser != null) {
@@ -98,7 +98,7 @@ public class AuthController {
     public Result<Map<String, Object>> getUserInfo(Authentication authentication) {
         String username = authentication.getName();
         User user = userMapper.selectOne(
-                new LambdaQueryWrapper<User>().eq(User::getUsername, username)
+                new QueryWrapper<User>().eq("username", username)
         );
 
         List<String> roles = userMapper.selectRoleCodesByUserId(user.getId());
