@@ -39,15 +39,25 @@ public class AuthController {
         String password = loginForm.get("password");
 
         try {
+            System.out.println("Login attempt for user: " + username);
+            
+            User user = userMapper.selectOne(
+                    new LambdaQueryWrapper<User>().eq(User::getUsername, username)
+            );
+            
+            if (user == null) {
+                System.out.println("User not found: " + username);
+                return Result.error("用户名或密码错误");
+            }
+            
+            System.out.println("User found: " + username + ", stored password hash: " + user.getPassword());
+            System.out.println("Password encoder matches: " + passwordEncoder.matches(password, user.getPassword()));
+
             Authentication authentication = authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(username, password)
             );
 
             String token = jwtUtil.generateToken(username);
-
-            User user = userMapper.selectOne(
-                    new LambdaQueryWrapper<User>().eq(User::getUsername, username)
-            );
 
             List<String> roles = userMapper.selectRoleCodesByUserId(user.getId());
             List<String> permissions = userMapper.selectPermissionCodesByUserId(user.getId());
@@ -58,8 +68,11 @@ public class AuthController {
             result.put("roles", roles);
             result.put("permissions", permissions);
 
+            System.out.println("Login successful for user: " + username);
             return Result.success("登录成功", result);
         } catch (Exception e) {
+            System.out.println("Login error for user " + username + ": " + e.getMessage());
+            e.printStackTrace();
             return Result.error("用户名或密码错误");
         }
     }
